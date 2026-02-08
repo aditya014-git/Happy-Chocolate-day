@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chocolate Day 💖</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    background:#3b1f12;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* ===== MOVING HEARTS ===== */
+.heart{
+    position:fixed;
+    color:pink;
+    font-size:20px;
+    animation: float 6s linear infinite;
+}
+@keyframes float{
+    0%{transform:translateY(100vh); opacity:1;}
+    100%{transform:translateY(-10vh); opacity:0;}
+}
+
+/* ===== FIRST PAGE ===== */
+.section{
+    min-height:100vh;
+    padding:60px 20px;
+    text-align:center;
+}
+
+.chocolate-bar{
+    width:100%;
+    height:60px;
+    background:linear-gradient(#8c6552,#3b1f12);
+}
+
+.ribbon{
+    display:inline-block;
+    background:#e7beab;
+    padding:10px 25px;
+    border-radius:30px;
+    font-weight:bold;
+    margin-top:20px;
+}
+
+h1{
+    font-size:50px;
+    margin:20px 0;
+}
+
+p{
+    font-size:20px;
+}
+
+.button{
+    margin-top:30px;
+    padding:15px 30px;
+    background:#d2691e;
+    border:none;
+    border-radius:30px;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+.button:hover{
+    transform:scale(1.1);
+}
+
+/* ===== SECOND PAGE ===== */
+.flavour-btn{
+    display:inline-block;
+    background:#8b4513;
+    padding:15px 30px;
+    border-radius:20px;
+    margin:20px 0;
+}
+
+.cards{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+    margin-top:40px;
+}
+
+.card{
+    width:200px;
+    height:200px;
+    perspective:1000px;
+    cursor:pointer;
+}
+.card-inner{
+    width:100%;
+    height:100%;
+    transition:transform 0.8s;
+    transform-style:preserve-3d;
+}
+.card.flip .card-inner{
+    transform:rotateY(180deg);
+}
+.card-front, .card-back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    backface-visibility:hidden;
+    border-radius:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+    text-align:center;
+}
+.card-back{
+    transform:rotateY(180deg);
+    background:#94725a;
+    color:#000;
+}
+
+.dark{background:#2b1b10;}
+.milk{background:#c68642;}
+.white{background:#f5deb3;color:#000;}
+
+/* ===== TYPING TEXT ===== */
+#typing{
+    margin-top:300px;
+    font-size:24px;
+    min-height:60px;
+}
+
+/* ===== GIFT ===== */
+.gift{
+    width:200px;
+    height:200px;
+    margin:50px auto;
+    background:linear-gradient(#ff0000,#c40000);
+    border-radius:20px;
+    position:relative;
+    cursor:pointer;
+}
+.gift:before{
+    content:"";
+    position:absolute;
+    width:30px;
+    height:100%;
+    background:gold;
+    left:85px;
+}
+.gift:after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:30px;
+    background:gold;
+    top:85px;
+}
+
+.candy{
+    position:fixed;
+    font-size:20px;
+    animation:fly 2s linear forwards;
+}
+@keyframes fly{
+    from{transform:translateY(0); opacity:1;}
+    to{transform:translateY(-300px); opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+<body>
+
+<audio id="bgMusic" preload="auto" loop>
+    <source src="new/Indila-_Love_Story_Aesthetic_128KBPS.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Hearts -->
+<script>
+for(let i=0;i<30;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(Math.random()*3+4)+"s";
+    document.body.appendChild(h);
+}
+</script>
+
+<!-- FIRST PAGE -->
+<div class="section">
+    <div class="chocolate-bar"></div>
+
+    <div class="ribbon">Valentine's Week • Chocolate Day</div>
+    <h1>Happy Chocolate day adity🍫</h1>
+    <h2>Life is sweeter with you</h2>
+
+    <p>This is Chocolate Day, I have something sweet for you 🍫</p>
+
+    <button class="button" onclick="startExperience()">
+    Unwrap the chocolate 🍫
+</button>
+
+</div>
+
+<!-- SECOND PAGE -->
+<div class="section" id="page2">
+
+    <div class="flavour-btn">Choose your flavour</div>
+
+    <h1>Every chocolate has a story</h1>
+    <p>Click on each chocolate to discover a sweet message made just for you 💝</p>
+
+    <div class="cards">
+        <div class="card" onclick="this.classList.toggle('flip')">
+            <div class="card-inner">
+                <div class="card-front dark">Dark Chocolate 🍫<br></div>
+                <div class="card-back">Mera pyaar Aapke liye bilkul dark chocolate ki tarah hai – thoda kadwa, thoda intense, aur jitna mehsoos karoge, utna hi meetha lagega.❤️🍫</div>
+            </div>
+        </div>
+
+        <div class="card" onclick="this.classList.toggle('flip')">
+            <div class="card-inner">
+                <div class="card-front milk">Milk Chocolate 🍫<br></div>
+                <div class="card-back">Mera pyaar tumhare liye bilkul milk chocolate ki tarah hai – smooth, sweet, aur har pal mein comfort aur khushi deta hai.🍫🤎</div>
+            </div>
+        </div>
+
+        <div class="card" onclick="this.classList.toggle('flip')">
+            <div class="card-inner">
+                <div class="card-front white">White Chocolate 🍫<br></div>
+                <div class="card-back">Mera pyaar aapke liye bilkul white chocolate ki tarah hai – soft, sweet, aur har bite mein khushboo si mehsoos hoti hai. 🍫🤍</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="typing"></div>
+
+    <h2 style="margin-top:80px;">I want to say sorry to you for one thing </h2>
+    <p>Click to open it</p>
+
+    <div class="gift" onclick="openGift()"></div>
+
+</div>
+
+
+<script>
+/* ===== TYPING EFFECT ===== */
+const texts=[
+"You make my life sweeter than any other chocolate",
+"Every moment with you is like a box of happiness",
+"Just like chocolate makes every mood sweet 😋, you make my life sweeter 💖🌹",
+"You are the chocolate of my life 🍫❤️—without you, every day feels so bland."
+
+];
+let i=0,j=0,del=false;
+
+function type(){
+    let t=texts[i];
+    let el=document.getElementById("typing");
+    if(!del){
+        el.innerHTML=t.slice(0,++j);
+        if(j==t.length){setTimeout(()=>del=true,1500);}
+    }else{
+        el.innerHTML=t.slice(0,--j);
+        if(j==0){del=false;i=(i+1)%texts.length;}
+    }
+    setTimeout(type,100);
+}
+type();
+
+/* ===== GIFT ===== */
+function openGift(){
+    for(let i=0;i<20;i++){
+        let c=document.createElement("div");
+        c.className="candy";
+        c.innerHTML="🍬";
+        c.style.left=Math.random()*100+"vw";
+        c.style.bottom="0";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),2000);
+    }
+    alert("I am sorry i can't give you chocolate, bcoz I am not in jsr , and you know it , so sorry from that and HAPPY CHOCOLATE DAY");
+}
+</script>
+<script>
+function startExperience(){
+    const music = document.getElementById("bgMusic");
+
+    music.volume = 0.5;
+
+    music.play()
+    .then(()=>{
+        console.log("Music playing ❤️");
+    })
+    .catch(err=>{
+        console.log(err);
+        alert("Tap once anywhere on screen to start music 🎵");
+    });
+
+    document.getElementById("page2")
+        .scrollIntoView({ behavior: "smooth" });
+}
+</script>
+
+<script>
+document.addEventListener("click", function(){
+    const music = document.getElementById("bgMusic");
+    if(music.paused){
+        music.play();
+    }
+}, { once:true });
+</script>
+
+
+</body>
+</html>
